@@ -48,8 +48,8 @@ public final class GuiRoleWalkthrough {
     /** username, password, short slug used in the figure filenames. */
     private static final String[][] ACCOUNTS = {
             {"admin",      "admin123",      "sysadmin"},
-            {"yaya",       "yaya123",       "manager"},
-            {"fady",       "fady123",       "doctor"},
+            {"drtanwm",       "manager123",       "manager"},
+            {"drlimsh",       "doctor123",       "doctor"},
             {"reception1", "reception1123", "reception"},
             {"accounts1",  "accounts1123",  "accounting"},
             {"billing1",   "billing1123",   "billing"},

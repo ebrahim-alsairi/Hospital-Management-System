@@ -418,19 +418,19 @@ public final class RbacTest {
     private static void dataPreserved(UserService users, List<User> all) {
         TestHarness.suite("Existing data survived the extension");
 
-        TestHarness.assertEquals("92 accounts still load", 92, all.size());
-        TestHarness.assertEquals("13 administrative accounts", 13, users.getAllAdmins().size());
-        TestHarness.assertEquals("24 doctors", 24, users.getAllDoctors().size());
-        TestHarness.assertEquals("5 medical managers", 5, users.getAllManagers().size());
+        TestHarness.assertEquals("97 accounts load", 97, all.size());
+        TestHarness.assertEquals("14 administrative accounts", 14, users.getAllAdmins().size());
+        TestHarness.assertEquals("27 doctors", 27, users.getAllDoctors().size());
+        TestHarness.assertEquals("6 medical managers", 6, users.getAllManagers().size());
         TestHarness.assertEquals("10 nurses", 10, users.getAllNurses().size());
         TestHarness.assertEquals("40 patients", 40, users.getAllPatients().size());
 
         TestHarness.check("the original admin account still signs in",
                 users.login("admin", "admin123") != null);
         TestHarness.check("an original doctor account still signs in",
-                users.login("fady", "fady123") != null);
+                users.login("drlimsh", "doctor123") != null);
         TestHarness.check("an original manager account still signs in",
-                users.login("yaya", "yaya123") != null);
+                users.login("drtanwm", "manager123") != null);
         TestHarness.check("a specialised account still signs in",
                 users.login("reception1", "reception1123") != null);
         TestHarness.check("a wrong password is still refused",

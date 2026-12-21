@@ -64,17 +64,17 @@ public class ExtensionTest {
 
     // ---------------------------------------------------------------- checks
 
-    /** The eight accounts that existed before the extension must still work. */
+    /** A sample of the accounts created by DemoDataSeeder must still work. */
     private static void checkOriginalAccounts() {
         String[][] original = {
                 {"U001", "admin", "admin123", "AdminStaff"},
-                {"U002", "fady", "fady123", "Doctor"},
-                {"U003", "yaya", "yaya123", "MedicalManager"},
-                {"U004", "ahmed", "ahmed123", "Doctor"},
-                {"U005", "kelwin", "kelwin123", "MedicalManager"},
-                {"U006", "omar", "omar123", "Doctor"},
-                {"U007", "mohammed", "mohammed123", "Doctor"},
-                {"U008", "sami", "sami123", "Doctor"},
+                {"U003", "drtanwm", "manager123", "MedicalManager"},
+                {"U004", "drpriyar", "manager123", "MedicalManager"},
+                {"U005", "drhaikal", "manager123", "MedicalManager"},
+                {"U006", "drlimsh", "doctor123", "Doctor"},
+                {"U007", "drarjunm", "doctor123", "Doctor"},
+                {"U008", "drchewly", "doctor123", "Doctor"},
+                {"U009", "drfaizal", "doctor123", "Doctor"},
         };
         for (String[] o : original) {
             User u = users.findById(o[0]);
@@ -181,8 +181,8 @@ public class ExtensionTest {
 
     private static void checkLogins() {
         check("admin signs in as AdminStaff", users.login("admin", "admin123") instanceof AdminStaff);
-        check("yaya signs in as MedicalManager", users.login("yaya", "yaya123") instanceof MedicalManager);
-        check("ahmed signs in as Doctor", users.login("ahmed", "ahmed123") instanceof Doctor);
+        check("drtanwm signs in as MedicalManager", users.login("drtanwm", "manager123") instanceof MedicalManager);
+        check("drlimsh signs in as Doctor", users.login("drlimsh", "doctor123") instanceof Doctor);
         check("nurse sara signs in as Nurse", users.login("sara", "nurse123") == null
                         || users.login("sara", "sara123") instanceof Nurse);
         check("a wrong password is rejected", users.login("admin", "wrong") == null);
